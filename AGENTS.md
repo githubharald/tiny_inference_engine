@@ -1,6 +1,6 @@
 # C++ and CMake Workflow
 - Code is located in `src/`, tests in `tests/`
-- Always `read` the corresponding `.h`/`.hpp` header before calling or editing a function
+- Always `read` the corresponding `.h` header before calling or editing a function
 - Whenever you use `write` or `edit` on any source, header, or CMake file, verify the build using:
   `cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release`
  and do not execute any potentially dangerous commands like `rm -rf`

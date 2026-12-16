@@ -27,7 +27,7 @@ namespace inference_engine {
     /// Load tensor from file
     Tensor load_tensor(const std::string &fn);
 
-    /// Tensor class that supports 1d to 4d indexing
+    /// Tensor struct for multi-dimensional numerical data
     struct Tensor {
         Shape shape;
         Data data;

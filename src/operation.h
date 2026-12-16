@@ -17,15 +17,19 @@ namespace inference_engine {
     /// abstract interface of an operation
     class IOperation {
     public:
+        /// perform the operation
         virtual void compute(VariableStore &variable_store) = 0;
 
+        /// get initializer variable names
         virtual std::vector<std::string> get_initializer_names() { return {}; }
 
         virtual ~IOperation() = default;
 
+        /// operation identifier
         std::string identifier;
     };
 
+    /// identity operation (pass-through)
     class Identity : public IOperation {
     public:
         Identity(const std::string &var_name_out, const std::string &var_name_in);
@@ -37,6 +41,7 @@ namespace inference_engine {
         std::string m_var_name_in;
     };
 
+    /// log-softmax operation
     class LogSoftmax : public IOperation {
     public:
         LogSoftmax(const std::string &var_name_out, const std::string &var_name_in);
@@ -49,6 +54,7 @@ namespace inference_engine {
     };
 
 
+    /// reshape operation
     class Reshape : public IOperation {
     public:
         Reshape(const std::string &var_name_out, const std::string &var_name_in, const std::string &shape_name);
@@ -63,6 +69,7 @@ namespace inference_engine {
         std::string m_shape_name;
     };
 
+    /// ReLU activation operation
     class Relu : public IOperation {
     public:
         Relu(const std::string &var_name_out, const std::string &var_name_in);
@@ -74,6 +81,7 @@ namespace inference_engine {
         std::string m_var_name_in;
     };
 
+    /// max pooling operation
     class MaxPool : public IOperation {
     public:
         MaxPool(const std::string &var_name_out,
@@ -93,6 +101,7 @@ namespace inference_engine {
     };
 
 
+    /// reduce mean operation
     class ReduceMean : public IOperation {
     public:
         ReduceMean(const std::string &var_name_out, const std::string &var_name_in);
@@ -104,6 +113,7 @@ namespace inference_engine {
         std::string m_var_name_in;
     };
 
+    /// average pooling operation
     class AveragePool : public IOperation {
     public:
         AveragePool(const std::string &var_name_out, const std::string &var_name_in);
@@ -115,6 +125,7 @@ namespace inference_engine {
         std::string m_var_name_in;
     };
 
+    /// linear (dense) operation
     class Linear : public IOperation {
     public:
         Linear(const std::string &var_name_out,
@@ -133,6 +144,7 @@ namespace inference_engine {
         std::string m_bias_name;
     };
 
+    /// convolution operation
     class Conv : public IOperation {
     public:
         Conv(const std::string &var_name_out,
@@ -168,6 +180,7 @@ namespace inference_engine {
     };
 
 
+    /// addition operation
     class Add : public IOperation {
     public:
         Add(const std::string &var_name_out,

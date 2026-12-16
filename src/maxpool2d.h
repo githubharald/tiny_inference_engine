@@ -4,6 +4,7 @@
 #include "tensor.h"
 
 namespace inference_engine {
+    /// applies max pooling over input tensor
     void maxpool2d(const Tensor &in_tensor,
                    Tensor &out_tensor,
                    int kernel,
