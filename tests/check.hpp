@@ -13,7 +13,7 @@
     } while (0)
 
 bool is_close(float a, float b) {
-    return std::abs(a-b)<0.0001;
+    return std::abs(a - b) < 0.0001;
 }
 
 #endif

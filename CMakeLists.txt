@@ -29,11 +29,16 @@ target_link_libraries(tiny_inference_engine PRIVATE tiny_inference_engine_core)
 # and the tests
 include(CTest)
 if (BUILD_TESTING)
+    # copy data directory to build dir so tests can access it
+    file(COPY ${CMAKE_SOURCE_DIR}/data DESTINATION ${CMAKE_BINARY_DIR})
+
     # list of the tests
     set(TEST_TARGETS
             test_conv2d
             test_maxpool2d
             test_core
+            test_image
+            test_tensor
             test_utils
     )
     # one executable per test

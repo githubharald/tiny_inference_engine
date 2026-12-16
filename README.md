@@ -128,3 +128,8 @@ CPU: Intel i5-10400 @ 2.90GHz.
 | ResNet18 |        35         |     20     |
 | ResNet34 |        60         |     40     |
 | ResNet50 |        80         |     50     |
+
+## A note on AI usage
+
+The code is handwritten.
+However, I used AI (pi + llama.cpp + Qwen3.5-9B) to write tests and review the code.
