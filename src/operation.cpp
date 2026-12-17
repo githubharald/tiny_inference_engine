@@ -153,18 +153,6 @@ namespace inference_engine {
     }
 
 
-    AveragePool::AveragePool(const std::string &var_name_out, const std::string &var_name_in)
-        : m_var_name_out(var_name_out),
-          m_var_name_in(var_name_in) {
-    }
-
-    void AveragePool::compute(VariableStore &variable_store) {
-        // TODO this is just a fake implementation to support the op in its most basic form (pass-through)
-        // TODO for arbitrary input sizes, a proper implementation would be required
-        variable_store[m_var_name_out] = variable_store.at(m_var_name_in);
-    }
-
-
     Linear::Linear(const std::string &var_name_out,
                    const std::string &var_name_in,
                    const std::string &weight_name,

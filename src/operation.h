@@ -113,18 +113,6 @@ namespace inference_engine {
         std::string m_var_name_in;
     };
 
-    /// average pooling operation
-    class AveragePool : public IOperation {
-    public:
-        AveragePool(const std::string &var_name_out, const std::string &var_name_in);
-
-        void compute(VariableStore &variable_store) override;
-
-    private:
-        std::string m_var_name_out;
-        std::string m_var_name_in;
-    };
-
     /// linear (dense) operation
     class Linear : public IOperation {
     public:

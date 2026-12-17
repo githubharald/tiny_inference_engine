@@ -74,8 +74,6 @@ namespace inference_engine {
                                                       std::stoi(arguments[1]),
                                                       std::stoi(arguments[2]),
                                                       std::stoi(arguments[3]));
-            } else if (operation_name == "AveragePool") {
-                operation = std::make_shared<AveragePool>(var_name_out, arguments[0]);
             } else if (operation_name == "ReduceMean") {
                 operation = std::make_shared<ReduceMean>(var_name_out, arguments[0]);
             } else {
