@@ -7,7 +7,7 @@ Eigen with BLAS backend for fast matrix operations.
 
 ## Features
 
-* Supports all operations required for models like ResNet or VggNet
+* Supports all operations required for models like ResNet
 * Use pretrained TorchScript models: Python script converts to custom format
 * RGB images: reads png and jpg images (using stb_image.h)
 * Fuses certain operations
