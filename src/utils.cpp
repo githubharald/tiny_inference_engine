@@ -1,4 +1,6 @@
 #include "utils.h"
+#include <fstream>
+#include <stdexcept>
 
 namespace inference_engine {
     std::vector<std::string> tokenize(const std::string &s) {
@@ -33,5 +35,16 @@ namespace inference_engine {
             shards.emplace_back(begin, end);
         }
         return shards;
+    }
+
+    std::vector<std::string> load_labels(const std::string &model_dir) {
+        std::ifstream file(model_dir + "label.txt");
+        if (!file.is_open()) {
+            throw std::runtime_error("load_labels: label.txt can not be opened.");
+        }
+
+        std::string line;
+        getline(file, line);
+        return inference_engine::tokenize(line);
     }
 }

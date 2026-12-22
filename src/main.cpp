@@ -34,12 +34,14 @@ int main(const int argc, const char *argv[]) {
     for (const auto &fn: std::filesystem::directory_iterator(data_dir)) {
         if (fn.is_regular_file() && fn.path().extension() == ".jpg") {
             const auto img = inference_engine::load_image(fn.path().string());
-            if (img.shape != inference_engine::Shape{3, 224, 224}) {
-                throw std::runtime_error("Expected 224x224 RGB image.");
-            }
             dataset.push_back(img);
             sample_names.push_back(fn.path().stem().string());
         }
+    }
+
+    // check that samples (jpg images) were loaded
+    if (dataset.empty()) {
+        throw std::runtime_error("No images loaded.");
     }
 
     // load model
@@ -49,15 +51,7 @@ int main(const int argc, const char *argv[]) {
     auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
     std::cout << "Model loading: " << elapsed.count() << "ms\n";
 
-    // load labels
-    std::ifstream file(model_dir + "/label.txt");
-    if (!file.is_open()) {
-        throw std::runtime_error("imagenet: label.txt can not be opened.");
-    }
-
-    std::string line;
-    getline(file, line);
-    const auto labels = inference_engine::tokenize(line);
+    const auto labels = inference_engine::load_labels(model_dir);
 
     if (optimize) {
         std::cout << "--------------------\n";

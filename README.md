@@ -31,7 +31,7 @@ Convert the pretrained TorchVision model to the custom model format. The model g
 * First make sure the python dependencies are installed: ```pip install -r requirements.txt```
 * Then run the script: ```python export_resnet.py```
 
-### Build demo
+### Build
 
 Build the binary from the C++ code. You need [Eigen](https://libeigen.gitlab.io/) and BLAS installed.
 
@@ -40,12 +40,23 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
+### Run tests
+
+The tests check some of the implemented operations.
+Further, a minimal inference is tested with a LeNet-style model on an MNIST image.
+
+```
+ctest --test-dir build --output-on-failure
+```
+
 ### Run demo
 
 Two ImageNet samples are provided. Run the binary (```build/tiny_inference_engine```) using the exported model (in
 ```model/```) and the sample images (in ```data/```):
 
-```build/tiny_inference_engine model/ data/ false```
+```
+build/tiny_inference_engine model/ data/imagenet/ false
+```
 
 Expected output:
 
@@ -78,14 +89,6 @@ with last parameter set to `true`:
 ```build/tiny_inference_engine model/ data/ true```
 
 This stores the optimal value in the model directory that will be used in the next runs (put flag back to `false`).
-
-### Run tests
-
-Tests only partially cover the code right now.
-The goal is to at least fully cover the conv2d and maxpool2d implementations to ensure proper functioning.
-
-After building the demo the tests can be run with this command:
-```ctest --test-dir build --output-on-failure```
 
 ## Technical Insights
 
@@ -128,6 +131,9 @@ CPU: Intel i5-10400 @ 2.90GHz.
 | ResNet18 |        35         |     20     |
 | ResNet34 |        60         |     40     |
 | ResNet50 |        80         |     50     |
+
+On the Raspberry Pi 4 tests pass and also ResNet18 inference gives the expected results.
+However, it runs rather slow at around 500ms per image and would need further investigation.
 
 ## A note on AI usage
 

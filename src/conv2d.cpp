@@ -7,6 +7,23 @@
 #include <thread>
 
 namespace inference_engine {
+    std::vector<int> conv2d_output_shape(const Tensor &in_tensor,
+                                         const Tensor &kernel,
+                                         int stride,
+                                         int padding
+    ) {
+        const int channel_out = kernel.shape[0];
+        const int kernel_height = kernel.shape[2];
+        const int kernel_width = kernel.shape[3];
+        const int height_in = in_tensor.shape[1];
+        const int width_in = in_tensor.shape[2];
+
+        const int height_out = (height_in + 2 * padding - kernel_height) / stride + 1;
+        const int width_out = (width_in + 2 * padding - kernel_width) / stride + 1;
+
+        return {channel_out, height_out, width_out};
+    }
+
     void sharded_img_to_matrix(
         Tensor &img_patch_mat,
         const Tensor &out_tensor,
@@ -14,13 +31,14 @@ namespace inference_engine {
         const Tensor &in_tensor,
         const int stride,
         const int y_begin,
-        const int y_end
+        const int y_end,
+        const int padding
     ) {
         const int channel_in = kernel.shape[1];
         const int kernel_height = kernel.shape[2];
         const int kernel_width = kernel.shape[3];
-        const int kernel_offset_y = kernel_height / 2;
-        const int kernel_offset_x = kernel_width / 2;
+        const int kernel_offset_y = padding;
+        const int kernel_offset_x = padding;
         const int height_in = in_tensor.shape[1];
         const int width_in = in_tensor.shape[2];
         const int width_out = out_tensor.shape[2];
@@ -53,11 +71,10 @@ namespace inference_engine {
                const Tensor &in_tensor,
                const Tensor &bias,
                const int stride,
+               const int padding,
                const bool apply_relu,
                const int max_num_shards
     ) {
-        // TODO: add shape checks, and add explicit padding (other than "same")
-
         // see https://sahnimanas.github.io/post/anatomy-of-a-high-performance-convolution/
         const int channel_out = kernel.shape[0];
         const int channel_in = kernel.shape[1];
@@ -86,7 +103,8 @@ namespace inference_engine {
                                  std::cref(in_tensor),
                                  stride,
                                  y_begin,
-                                 y_end);
+                                 y_end,
+                                 padding);
         }
 
         // wait for the workers to finish

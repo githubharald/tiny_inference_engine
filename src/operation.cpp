@@ -200,21 +200,12 @@ namespace inference_engine {
         const auto &bias = variable_store.at(m_bias_name);
         const auto &in_tensor = variable_store.at(m_var_name_in);
 
-        const int channel_out = kernel.shape[0];
-        const int height = in_tensor.shape[1];
-        const int width = in_tensor.shape[2];
-        const int kernel_height = kernel.shape[2];
-        const int kernel_width = kernel.shape[3];
-
-        if (kernel_height != kernel_width && kernel_height / 2 != m_pad) {
-            throw std::runtime_error("Conv: kernel must be square, and padding must be 'same'.");
+        if (kernel.shape[1] != in_tensor.shape[0]) {
+            throw std::runtime_error("Conv: wrong input shape.");
         }
 
-        auto &out_tensor = zeros_cached(variable_store, m_var_name_out, {
-                                            channel_out,
-                                            height / m_stride,
-                                            width / m_stride
-                                        });
+        auto output_shape = conv2d_output_shape(in_tensor, kernel, m_stride, m_pad);
+        auto &out_tensor = zeros_cached(variable_store, m_var_name_out, output_shape);
 
         m_possible_max_shards = conv2d(out_tensor,
                                        m_img_patch_mat,
@@ -223,6 +214,7 @@ namespace inference_engine {
                                        in_tensor,
                                        bias,
                                        m_stride,
+                                       m_pad,
                                        m_apply_relu,
                                        m_configured_shards);
     }

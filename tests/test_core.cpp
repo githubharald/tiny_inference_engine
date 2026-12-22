@@ -10,7 +10,7 @@ void test_softmax() {
     Tensor in_tensor{zeros({2})};
     in_tensor.data[0] = 0;
     in_tensor.data[1] = std::log(3.0f);
-    auto res = softmax(in_tensor);
+    const auto res = softmax(in_tensor);
 
     CHECK(is_close(res.data[0],0.25));
     CHECK(is_close(res.data[1],0.75));
@@ -18,10 +18,10 @@ void test_softmax() {
 
 void test_softmax_overflow() {
     Tensor in_tensor{zeros({2})};
-    float bias = 100; // this overflows exp when not taking care of
+    const float bias = 100; // this overflows exp when not taking care of
     in_tensor.data[0] = bias;
     in_tensor.data[1] = bias + std::log(3.0f);
-    auto res = softmax(in_tensor);
+    const auto res = softmax(in_tensor);
 
     CHECK(is_close(res.data[0],0.25));
     CHECK(is_close(res.data[1],0.75));
@@ -35,7 +35,7 @@ void test_argmax() {
     t.data[3] = 5.0f; // max
     t.data[4] = 4.0f;
 
-    int idx = argmax(t);
+    const int idx = argmax(t);
     CHECK(idx == 3);
 }
 
@@ -43,7 +43,7 @@ void test_argmax_single() {
     Tensor t{zeros({1})};
     t.data[0] = 42.0f;
 
-    int idx = argmax(t);
+    const int idx = argmax(t);
     CHECK(idx == 0);
 }
 
@@ -53,14 +53,10 @@ void test_softmax_log() {
     in.data[1] = 1.0f;
     in.data[2] = 2.0f;
 
-    auto log_softmax = softmax(in, true);
+    const auto log_softmax = softmax(in, true);
 
-    // apply_log=true returns log(p_i), not p_i
-    // p[0] ≈ 0.09003, so log(p[0]) ≈ -2.4076
     CHECK(is_close(log_softmax.data[0], -2.4076f));
-    // p[1] ≈ 0.2447, so log(p[1]) ≈ -1.4076
     CHECK(is_close(log_softmax.data[1], -1.4076f));
-    // p[2] ≈ 0.6652, so log(p[2]) ≈ -0.4076
     CHECK(is_close(log_softmax.data[2], -0.4076f));
 }
 

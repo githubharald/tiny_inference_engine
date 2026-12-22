@@ -11,5 +11,8 @@ namespace inference_engine {
 
     /// split work into shards
     std::vector<std::pair<int, int> > compute_shards(int num_elements, int max_shards);
+
+    /// load labels from model directory
+    std::vector<std::string> load_labels(const std::string &model_dir);
 }
 #endif //CPP_UTILS_H

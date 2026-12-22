@@ -1,5 +1,6 @@
 #include "check.hpp"
 #include "utils.h"
+#include <string>
 
 
 using namespace inference_engine;
@@ -44,9 +45,18 @@ void test_sharding() {
     CHECK(res[1].second==11);
 }
 
+void test_load_labels() {
+    auto labels = load_labels("data/mnist/model/");
+    CHECK(labels.size() == 10);
+    for (int i = 0; i < 10; i++) {
+        CHECK(labels[i] == std::to_string(i));
+    }
+}
+
 
 int main() {
     test_utils_tokenize();
     test_sharding();
+    test_load_labels();
     return 0;
 }
