@@ -18,9 +18,6 @@ namespace inference_engine {
         /// feed input tensor through model
         Tensor compute(const Tensor &input);
 
-        /// get runtime per layer as a csv string
-        std::string get_layer_runtime(const Tensor &input);
-
         /// find optimal sharding size for all operations
         void optimize(const Tensor &input);
 

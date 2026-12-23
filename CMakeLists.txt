@@ -41,6 +41,7 @@ if (BUILD_TESTING)
             test_tensor
             test_utils
             test_e2e
+            test_operation
     )
     # one executable per test
     foreach (test_name ${TEST_TARGETS})

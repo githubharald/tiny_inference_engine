@@ -116,37 +116,11 @@ namespace inference_engine {
         }
     }
 
-    std::string Model::get_layer_runtime(const Tensor &input) {
-        m_variable_store[m_model_input] = input;
-
-        std::string csv_data;
-        for (const auto &operation: m_operations) {
-            auto start = std::chrono::steady_clock::now();
-            operation->compute(m_variable_store);
-            auto end = std::chrono::steady_clock::now();
-            auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
-            auto elapsed_us = elapsed.count();
-            csv_data += operation->identifier + "," + std::to_string(elapsed_us) + ",\n";
-        }
-
-        return csv_data;
-    }
-
-
     Tensor Model::compute(const Tensor &input) {
         m_variable_store[m_model_input] = input;
         for (const auto &operation: m_operations) {
             operation->compute(m_variable_store);
         }
-
-
-#ifdef CHECK_NAN_INF
-        for (auto const &[k, t]: m_variable_store) {
-            if (t.has_invalid_elements()) {
-                std::cout << "NAN/INF values in variable: " << k << "\n";
-            }
-        }
-#endif
 
         return m_variable_store.at(m_model_output);
     }

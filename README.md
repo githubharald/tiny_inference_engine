@@ -49,7 +49,8 @@ Make sure to run all commands from the root level of the repository.
 
 Convert the pretrained TorchVision model to the custom model format. The model gets stored in the folder `model/`.
 
-* First make sure the Python dependencies are installed: ```pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu```
+* First make sure the Python dependencies are installed:
+  ```pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu```
 * Then run the script: ```python export_resnet.py```
 
 ### Build C++ code
@@ -128,18 +129,18 @@ This stores the optimal value in the model directory that will be used in the ne
 
 ### Performance bottlenecks
 
-The biggest bottleneck was the Conv2d operation. The naive implementation was slow due bad memory access patterns
+The biggest bottleneck was the conv2d operation. The naive implementation was slow due bad memory access patterns
 (jumping around in memory - a lot of cache misses). Here some of the changes that helped the most:
 
 * Improving access patterns and avoiding recomputing array indices (using raw data pointers instead)
 * Sharding (splitting work across multiple threads) into groups of channels
-* Switching to a matrix multiplication based Conv2d implementation
+* Switching to a matrix multiplication based conv2d implementation
 * Letting Eigen deal with matrix multiplication
 * Use BLAS as an Eigen backend
 * Find optimal number of threads (one value for all layers gave best results)
 
-Overall, this brought ResNet18 runtime down from 300ms to 35ms per sample. Also, other tweaks helped, but overall Conv2d
-was the biggest bottleneck.
+Overall, this brought ResNet18 runtime down from 300ms to 35ms per sample. Also, other tweaks helped,
+but overall conv2d was the biggest bottleneck.
 
 ## Benchmark
 
@@ -158,5 +159,5 @@ However, it runs rather slow at around 500ms per image and would need further in
 
 ## A note on AI usage
 
-The code is handwritten.
-However, I used local AI (pi + llama.cpp + Qwen3.5-9B) to write tests and review the code.
+To large extents the code is handwritten.
+Local AI (pi + llama.cpp + Qwen3.5-9B) was used mostly to refactor, write tests, and review the code.
