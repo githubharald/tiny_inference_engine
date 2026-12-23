@@ -24,10 +24,10 @@ namespace inference_engine {
     /// create tensor filled with ones
     Tensor ones(const Shape &shape);
 
-    /// Load tensor from file
+    /// load tensor from file
     Tensor load_tensor(const std::string &fn);
 
-    /// Tensor struct for multi-dimensional numerical data
+    /// tensor struct for multi-dimensional numerical data
     struct Tensor {
         Shape shape;
         Data data;
@@ -36,15 +36,15 @@ namespace inference_engine {
             std::fill(data.begin(), data.end(), 0);
         }
 
-        [[nodiscard]] bool empty() const {
+        bool empty() const {
             return data.empty();
         }
 
-        [[nodiscard]] int num_elements() const {
+        int num_elements() const {
             return inference_engine::num_elements(shape);
         }
 
-        [[nodiscard]] bool has_invalid_elements() const {
+        bool has_invalid_elements() const {
             for (const auto v: data) {
                 if (std::isnan(v) || std::isinf(v)) {
                     return true;
@@ -54,9 +54,9 @@ namespace inference_engine {
         }
 
         DataElement *data_ptr() { return data.data(); }
-        [[nodiscard]] const DataElement *data_ptr() const { return data.data(); }
+        const DataElement *data_ptr() const { return data.data(); }
 
-        [[nodiscard]] DataElement get(const int i0) const {
+        DataElement get(const int i0) const {
 #ifdef CHECK_TENSOR_SHAPE
             if (i0 >= num_elements()) {
                 throw std::runtime_error("CHECK_TENSOR_SHAPE");
@@ -69,7 +69,7 @@ namespace inference_engine {
             return data[i0];
         }
 
-        [[nodiscard]] DataElement get_1d(const int i0) const {
+        DataElement get_1d(const int i0) const {
             return get(i0);
         }
 
@@ -77,7 +77,7 @@ namespace inference_engine {
             return get(i0);
         }
 
-        [[nodiscard]] DataElement get_2d(const int i0, const int i1) const {
+        DataElement get_2d(const int i0, const int i1) const {
             return get(i0 * shape[1] + i1);
         }
 
@@ -85,7 +85,7 @@ namespace inference_engine {
             return get(i0 * shape[1] + i1);
         }
 
-        [[nodiscard]] DataElement get_3d(const int i0, const int i1, const int i2) const {
+        DataElement get_3d(const int i0, const int i1, const int i2) const {
             return get((i0 * shape[1] + i1) * shape[2] + i2);
         }
 
@@ -93,7 +93,7 @@ namespace inference_engine {
             return get((i0 * shape[1] + i1) * shape[2] + i2);
         }
 
-        [[nodiscard]] DataElement get_4d(const int i0, const int i1, const int i2, const int i3) const {
+        DataElement get_4d(const int i0, const int i1, const int i2, const int i3) const {
             return get(((i0 * shape[1] + i1) * shape[2] + i2) * shape[3] + i3);
         }
 

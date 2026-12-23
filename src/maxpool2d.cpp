@@ -45,7 +45,8 @@ namespace inference_engine {
                    Tensor &out_tensor,
                    const int kernel,
                    const int pad,
-                   const int stride) {
+                   const int stride,
+                   const int max_num_shards) {
         const int channel = in_tensor.shape[0];
         const int height_in = in_tensor.shape[1];
         const int width_in = in_tensor.shape[2];
@@ -58,7 +59,7 @@ namespace inference_engine {
 
         // start worker threads
         std::vector<std::thread> workers;
-        for (const auto &[c_begin, c_end]: compute_shards(channel, 12)) {
+        for (const auto &[c_begin, c_end]: compute_shards(channel, max_num_shards)) {
             workers.emplace_back(sharded_maxpool,
                                  std::cref(in_tensor),
                                  std::ref(out_tensor),

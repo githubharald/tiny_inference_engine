@@ -5,16 +5,16 @@
 
 namespace inference_engine {
     /// convolution gets converted to matrix multiplication, fastest option here
-    int conv2d(Tensor &out_tensor,
-               Tensor &img_patch_mat,
-               Tensor &kernel_mat,
-               const Tensor &kernel,
-               const Tensor &in_tensor,
-               const Tensor &bias,
-               int stride,
-               int padding,
-               bool apply_relu,
-               int max_num_shards
+    void conv2d(Tensor &out_tensor,
+                Tensor &img_patch_mat,
+                Tensor &kernel_mat,
+                const Tensor &kernel,
+                const Tensor &in_tensor,
+                const Tensor &bias,
+                int stride,
+                int padding,
+                bool apply_relu,
+                int max_num_shards
     );
 
     /// compute output shape for conv2d given input shape, kernel, stride, and padding

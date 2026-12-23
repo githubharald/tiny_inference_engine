@@ -59,15 +59,13 @@ namespace inference_engine {
                                                       arguments[0],
                                                       arguments[1]);
             } else if (operation_name == "Conv") {
-                const auto conv_op = std::make_shared<Conv>(var_name_out,
-                                                            arguments[0],
-                                                            arguments[1],
-                                                            arguments[2],
-                                                            std::stoi(arguments[3]),
-                                                            std::stoi(arguments[4]),
-                                                            arguments[5] == "Relu");;
-                m_conv_ops.push_back(conv_op);
-                operation = conv_op;
+                operation = std::make_shared<Conv>(var_name_out,
+                                                   arguments[0],
+                                                   arguments[1],
+                                                   arguments[2],
+                                                   std::stoi(arguments[3]),
+                                                   std::stoi(arguments[4]),
+                                                   arguments[5] == "Relu");
             } else if (operation_name == "MaxPool") {
                 operation = std::make_shared<MaxPool>(var_name_out,
                                                       arguments[0],
@@ -105,17 +103,15 @@ namespace inference_engine {
             std::cout << "Loading optimization file\n";
             getline(optimization_file, line);
 
-            std::vector<int> optimal_shards;
-            for (const auto &s: tokenize(line)) {
-                optimal_shards.push_back(std::stoi(s));
-            }
-
-            if (optimal_shards.size() != m_conv_ops.size()) {
-                throw std::runtime_error("Optimization file does not match model");
-            }
-
-            for (int i = 0; i < optimal_shards.size(); i++) {
-                m_conv_ops[i]->set_shards(optimal_shards[i]);
+            if (!line.empty()) {
+                std::vector<std::string> shard_vals = tokenize(line);
+                if (shard_vals.size() == 1) {
+                    const int optimal_shards = std::stoi(shard_vals[0]);
+                    for (const auto &op: m_operations) {
+                        op->set_max_shards(optimal_shards);
+                    }
+                    std::cout << "Applied shard count " << optimal_shards << "to all operations\n";
+                }
             }
         }
     }
@@ -157,7 +153,7 @@ namespace inference_engine {
 
     float Model::measure_model_runtime(const Tensor &input) {
         auto start = std::chrono::steady_clock::now();
-        int num_runs = 7;
+        int num_runs = 5;
         for (int i = 0; i < num_runs; i++) {
             compute(input);
         }
@@ -173,13 +169,15 @@ namespace inference_engine {
             compute(input);
         }
 
-        // global optimization
+        // global optimization - search for optimal shard count for all operations
+        // having a separate value per layer did not yield better results
         std::string optimal_shards;
         float best_runtime = std::numeric_limits<float>::max();
         int best_num_shards = 1;
         for (int s = 32; s > 0; s--) {
-            for (const auto &conv_op: m_conv_ops) {
-                conv_op->set_shards(s);
+            // apply shard count to all operations
+            for (const auto &op: m_operations) {
+                op->set_max_shards(s);
             }
 
             const float runtime = measure_model_runtime(input);
@@ -191,12 +189,13 @@ namespace inference_engine {
             std::cout << "Shards: " << s << ". Runtime: " << runtime << "ms\n";
         }
 
-        for (const auto &conv_op: m_conv_ops) {
-            conv_op->set_shards(best_num_shards);
-            optimal_shards += std::to_string(best_num_shards) + ",";
+        // apply the best shard count to all operations
+        for (const auto &op: m_operations) {
+            op->set_max_shards(best_num_shards);
         }
 
+        // store the one single optimal value
         std::ofstream optimization_file(m_model_dir + "/optimization.txt", std::ofstream::out);
-        optimization_file << optimal_shards;
+        optimization_file << std::to_string(best_num_shards) + ",";
     }
 }

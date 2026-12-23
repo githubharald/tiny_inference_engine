@@ -20,18 +20,39 @@ Eigen with BLAS backend for fast matrix operations.
 * Binary <1MB
 * Runs ResNet18 in 35ms (vs Torch in 20ms) on Intel i5-10400 @ 2.90GHz
 
-## Quick start
+## Build & Run using Docker
 
-The demo runs ResNet18 on ImageNet images. Make sure to run all commands from the root level of the repository.
+If you prefer, you can run everything inside Docker.
+The Dockerfile takes care of installing all the dependencies
+and also exports the ResNet18 model to the custom format.
+So all you need to do is to run it!
+
+Build the container and then start the shell inside the container:
+
+```
+docker build -t tiny_inference_engine .
+docker run -it tiny_inference_engine /bin/bash
+```
+
+From the shell inside the container you can launch the demo.
+It runs ResNet18 on ImageNet images:
+
+```
+build/tiny_inference_engine model/ data/imagenet/ false
+```
+
+## Build & Run manually
+
+Make sure to run all commands from the root level of the repository.
 
 ### Export pretrained ResNet18
 
 Convert the pretrained TorchVision model to the custom model format. The model gets stored in the folder `model/`.
 
-* First make sure the python dependencies are installed: ```pip install -r requirements.txt```
+* First make sure the Python dependencies are installed: ```pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu```
 * Then run the script: ```python export_resnet.py```
 
-### Build
+### Build C++ code
 
 Build the binary from the C++ code. You need [Eigen](https://libeigen.gitlab.io/) and BLAS installed.
 
@@ -52,7 +73,7 @@ ctest --test-dir build --output-on-failure
 ### Run demo
 
 Two ImageNet samples are provided. Run the binary (```build/tiny_inference_engine```) using the exported model (in
-```model/```) and the sample images (in ```data/```):
+```model/```) and the sample images (in ```data/imagenet/```):
 
 ```
 build/tiny_inference_engine model/ data/imagenet/ false
@@ -138,4 +159,4 @@ However, it runs rather slow at around 500ms per image and would need further in
 ## A note on AI usage
 
 The code is handwritten.
-However, I used AI (pi + llama.cpp + Qwen3.5-9B) to write tests and review the code.
+However, I used local AI (pi + llama.cpp + Qwen3.5-9B) to write tests and review the code.

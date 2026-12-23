@@ -11,7 +11,7 @@ void test_maxpool2d_2x2() {
     input_tensor.get_3d(0, 1, 1) = 3;
     Tensor output_tensor{zeros({1, 1, 1})};
 
-    maxpool2d(input_tensor, output_tensor, 2, 0, 2);
+    maxpool2d(input_tensor, output_tensor, 2, 0, 2, 1);
 
     CHECK(output_tensor.get_3d(0, 0, 0) == 3);
 }
@@ -24,7 +24,7 @@ void test_maxpool2d_2x2_pad_1() {
     input_tensor.get_3d(0, 1, 1) = 3;
     Tensor output_tensor{zeros({1, 2, 2})};
 
-    maxpool2d(input_tensor, output_tensor, 2, 1, 2);
+    maxpool2d(input_tensor, output_tensor, 2, 1, 2, 1);
 
     CHECK(output_tensor.get_3d(0, 0, 0) == 0);
     CHECK(output_tensor.get_3d(0, 0, 1) == 1);
@@ -39,7 +39,7 @@ void test_maxpool2d_2x2_pad_1_stride_1() {
     input_tensor.get_3d(0, 1, 1) = 3;
     Tensor output_tensor{zeros({1, 3, 3})};
 
-    maxpool2d(input_tensor, output_tensor, 2, 1, 1);
+    maxpool2d(input_tensor, output_tensor, 2, 1, 1, 1);
 
     CHECK(output_tensor.get_3d(0, 0, 0) == 0);
     CHECK(output_tensor.get_3d(0, 0, 1) == 1);

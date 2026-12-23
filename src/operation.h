@@ -23,10 +23,20 @@ namespace inference_engine {
         /// get initializer variable names
         virtual std::vector<std::string> get_initializer_names() { return {}; }
 
+        /// set number of shards for parallel execution
+        virtual void set_max_shards(int shards) { m_num_shards = shards; }
+
+        /// get number of shards
+        virtual int get_max_shards() const { return m_num_shards; }
+
         virtual ~IOperation() = default;
 
         /// operation identifier
         std::string identifier;
+
+    private:
+        /// number of shards for parallel execution
+        int m_num_shards = 8;
     };
 
     /// identity operation (pass-through)
@@ -147,9 +157,6 @@ namespace inference_engine {
 
         void compute(VariableStore &variable_store) override;
 
-        void set_shards(int s) { m_configured_shards = s; }
-        int get_max_shards() const { return m_possible_max_shards; }
-
     private:
         std::string m_var_name_out;
         std::string m_var_name_in;
@@ -162,9 +169,6 @@ namespace inference_engine {
         // cache tensors for gemm-based conv
         Tensor m_img_patch_mat;
         Tensor m_kernel_mat;
-
-        int m_possible_max_shards = 0;
-        int m_configured_shards = 12;
     };
 
 

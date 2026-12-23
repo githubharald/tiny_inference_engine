@@ -197,6 +197,23 @@ void test_data_ptr_const() {
     CHECK(ptr[4] == 0);
 }
 
+void test_load_tensor() {
+    // Load tensor from file
+    Tensor t = load_tensor("data/tensor/tensor.bin");
+
+    // Check shape
+    CHECK(t.shape == std::vector<int>{5});
+
+    // Check data
+    CHECK(t.num_elements() == 5);
+    CHECK(t.data.size() == 5);
+    CHECK(t.get_1d(0) == 1.0f);
+    CHECK(t.get_1d(1) == 2.0f);
+    CHECK(t.get_1d(2) == 3.0f);
+    CHECK(t.get_1d(3) == 4.0f);
+    CHECK(t.get_1d(4) == 5.0f);
+}
+
 int main() {
     test_num_elements_1d();
     test_num_elements_2d();
@@ -225,6 +242,7 @@ int main() {
     test_get_4d();
     test_data_ptr();
     test_data_ptr_const();
+    test_load_tensor();
 
     return 0;
 }

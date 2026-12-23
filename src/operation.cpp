@@ -121,7 +121,7 @@ namespace inference_engine {
                                         });
 
         // compute
-        maxpool2d(in_tensor, out_tensor, m_kernel, m_pad, m_stride);
+        maxpool2d(in_tensor, out_tensor, m_kernel, m_pad, m_stride, get_max_shards());
     }
 
 
@@ -207,16 +207,16 @@ namespace inference_engine {
         auto output_shape = conv2d_output_shape(in_tensor, kernel, m_stride, m_pad);
         auto &out_tensor = zeros_cached(variable_store, m_var_name_out, output_shape);
 
-        m_possible_max_shards = conv2d(out_tensor,
-                                       m_img_patch_mat,
-                                       m_kernel_mat,
-                                       kernel,
-                                       in_tensor,
-                                       bias,
-                                       m_stride,
-                                       m_pad,
-                                       m_apply_relu,
-                                       m_configured_shards);
+        conv2d(out_tensor,
+               m_img_patch_mat,
+               m_kernel_mat,
+               kernel,
+               in_tensor,
+               bias,
+               m_stride,
+               m_pad,
+               m_apply_relu,
+               get_max_shards());
     }
 
 

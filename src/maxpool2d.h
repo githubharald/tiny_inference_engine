@@ -9,7 +9,8 @@ namespace inference_engine {
                    Tensor &out_tensor,
                    int kernel,
                    int pad,
-                   int stride);
+                   int stride,
+                   int max_num_shards);
 }
 
 #endif //CPP_MAXPOOL2D_H

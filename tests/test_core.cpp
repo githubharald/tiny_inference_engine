@@ -12,8 +12,8 @@ void test_softmax() {
     in_tensor.data[1] = std::log(3.0f);
     const auto res = softmax(in_tensor);
 
-    CHECK(is_close(res.data[0],0.25));
-    CHECK(is_close(res.data[1],0.75));
+    CHECK(is_close(res.data[0], 0.25));
+    CHECK(is_close(res.data[1], 0.75));
 }
 
 void test_softmax_overflow() {
@@ -23,8 +23,8 @@ void test_softmax_overflow() {
     in_tensor.data[1] = bias + std::log(3.0f);
     const auto res = softmax(in_tensor);
 
-    CHECK(is_close(res.data[0],0.25));
-    CHECK(is_close(res.data[1],0.75));
+    CHECK(is_close(res.data[0], 0.25));
+    CHECK(is_close(res.data[1], 0.75));
 }
 
 void test_argmax() {

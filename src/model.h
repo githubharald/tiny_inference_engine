@@ -21,13 +21,12 @@ namespace inference_engine {
         /// get runtime per layer as a csv string
         std::string get_layer_runtime(const Tensor &input);
 
-        /// find optimal sharding size
+        /// find optimal sharding size for all operations
         void optimize(const Tensor &input);
 
     private:
         std::string m_model_dir;
         std::vector<std::shared_ptr<IOperation> > m_operations;
-        std::vector<std::shared_ptr<Conv> > m_conv_ops;
         VariableStore m_variable_store;
         std::string m_model_input;
         std::string m_model_output;

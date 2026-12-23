@@ -53,7 +53,7 @@ namespace inference_engine {
                             const int x_in = stride * x + kx - kernel_offset_x;
 
                             float val = 0;
-                            if (y_in >= 0 && y_in < height_in && x_in >= 0 && x_in < width_in)[[likely]] {
+                            if (y_in >= 0 && y_in < height_in && x_in >= 0 && x_in < width_in) {
                                 val = in_tensor.get_3d(c_in, y_in, x_in);
                             }
                             img_patch_mat.get_2d(y * width_out + x, element_idx) = val;
@@ -64,16 +64,16 @@ namespace inference_engine {
         }
     }
 
-    int conv2d(Tensor &out_tensor,
-               Tensor &img_patch_mat,
-               Tensor &kernel_mat,
-               const Tensor &kernel,
-               const Tensor &in_tensor,
-               const Tensor &bias,
-               const int stride,
-               const int padding,
-               const bool apply_relu,
-               const int max_num_shards
+    void conv2d(Tensor &out_tensor,
+                Tensor &img_patch_mat,
+                Tensor &kernel_mat,
+                const Tensor &kernel,
+                const Tensor &in_tensor,
+                const Tensor &bias,
+                const int stride,
+                const int padding,
+                const bool apply_relu,
+                const int max_num_shards
     ) {
         // see https://sahnimanas.github.io/post/anatomy-of-a-high-performance-convolution/
         const int channel_out = kernel.shape[0];
@@ -116,8 +116,5 @@ namespace inference_engine {
         out_tensor.shape = {channel_out, height_out * width_out};
         mat_mat_mul(out_tensor, kernel_mat, false, img_patch_mat, true, bias, apply_relu);
         out_tensor.shape = orig_shape;
-
-        // return maximum possible number of shards that can be set
-        return height_out;
     }
 }
